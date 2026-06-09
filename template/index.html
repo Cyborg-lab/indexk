@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniInstagram </title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/000000/instagram-new.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #f7f3ff 0%, #f0eaff 40%, #e6f0fe 100%);
+            min-height: 100vh;
+            padding-bottom: 3rem;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(245, 210, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -100px;
+            right: -80px;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(190, 220, 255, 0.4) 0%, rgba(255, 255, 255, 0) 75%);
+            bottom: -120px;
+            left: -90px;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 2.5rem;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #5a3d7e, #9b6ebf, #c28fd4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.6rem;
+            color: #b28cd9;
+            background: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2f2652;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 0.2rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a i {
+            font-size: 1.1rem;
+            color: #8a6bb1;
+        }
+
+        .nav-links a:hover {
+            color: #513a77;
+            border-bottom-color: #bda0e6;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 2.5rem auto;
+            padding: 0 1.2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .post {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -10px rgba(60, 30, 100, 0.12);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            animation: cardFade 0.5s ease-out;
+        }
+
+        @keyframes cardFade {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .post:hover {
+            box-shadow: 0 28px 40px -12px rgba(80, 40, 140, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(220, 200, 240, 0.3);
+        }
+
+        .post-header a {
+            text-decoration: none;
+            font-weight: 700;
+            color: #3c2b57;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .post-header a i {
+            font-size: 1.4rem;
+            color: #9f7bc2;
+            background: rgba(240, 230, 255, 0.5);
+            padding: 6px;
+            border-radius: 50%;
+        }
+
+        .post-header a:hover {
+            color: #5e3f85;
+        }
+
+        .post-img {
+            width: 100%;
+            display: block;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            max-height: 600px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            padding: 2rem;
+            text-align: center;
+            background: #f2ecff;
+            color: #7a6a93;
+            font-style: italic;
+        }
+
+        .actions {
+            padding: 0.9rem 1.2rem 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .like-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .like-count {
+            font-weight: 600;
+            color: #442e5e;
+            font-size: 1rem;
+        }
+
+        .like-form button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.6rem;
+            padding: 4px 6px;
+            border-radius: 30px;
+            transition: all 0.2s;
+            color: #a77bc2;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .like-form button i {
+            font-size: 1.7rem;
+            transition: transform 0.15s;
+        }
+
+        .like-form button:hover i {
+            transform: scale(1.15);
+            color: #e64980;
+        }
+
+        .caption {
+            padding: 0.2rem 1.2rem 0.8rem;
+            font-size: 0.98rem;
+            color: #1e162b;
+            border-bottom: 1px dashed rgba(180, 150, 220, 0.25);
+        }
+
+        .caption b {
+            color: #2f1f46;
+            margin-right: 6px;
+        }
+
+        .comments {
+            padding: 0.8rem 1.2rem;
+            background: rgba(250, 245, 255, 0.3);
+        }
+
+        .comments-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #482e6b;
+        }
+
+        .comment-item {
+            margin-bottom: 6px;
+            font-size: 0.93rem;
+            color: #2c233b;
+        }
+
+        .comment-item b {
+            color: #482e6b;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .comment-box {
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.35);
+            border-top: 1px solid rgba(210, 185, 240, 0.35);
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .comment-form input {
+            flex: 1;
+            padding: 0.85rem 1.2rem;
+            border: 1.5px solid rgba(170, 140, 210, 0.25);
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .comment-form input:focus {
+            border-color: #b794ec;
+            box-shadow: 0 0 0 4px rgba(175, 130, 240, 0.15);
+            background: white;
+        }
+
+        .comment-form button {
+            background: linear-gradient(135deg, #8465b3, #ad85d4);
+            border: none;
+            color: white;
+            padding: 0.7rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 8px 14px -5px rgba(120, 70, 170, 0.25);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .comment-form button:hover {
+            background: linear-gradient(135deg, #7550a5, #9f72cc);
+            transform: translateY(-2px);
+        }
+
+        .no-posts {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 36px;
+            color: #4b3b64;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0.8rem 1.2rem;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a span {
+                display: none;
+            }
+            .nav-links a i {
+                font-size: 1.3rem;
+                margin: 0;
+            }
+            .container {
+                padding: 0 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <i class="fas fa-camera-retro"></i> MiniInstagram
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'create_post' %}"><i class="fas fa-plus-circle"></i> <span>Post</span></a>
+            <a href="{% url 'profile' request.user.username %}"><i class="fas fa-user-circle"></i> <span>Profile</span></a>
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+        </div>
+    </div>
+
+    <div class="container">
+        {% for post in posts %}
+        <div class="post">
+            <div class="post-header">
+                <a href="{% url 'profile' post.user.username %}">
+                    <i class="fas fa-circle-user"></i> {{ post.user.username }}
+                </a>
+            </div>
+
+            <!-- Post rasmi (PostImage model orqali) -->
+            {% with first_image=post.images.first %}
+                {% if first_image %}
+                    <img class="post-img" src="{{ first_image.image.url }}" alt="Post by {{ post.user.username }}">
+                {% else %}
+                    <div class="no-image">
+                        <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                        No image
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="actions">
+                <div class="like-section">
+                    <i class="fas fa-heart" style="color: #e64980; margin-right: 4px;"></i>
+                    <span class="like-count">{{ post.total_likes }}</span>
+                </div>
+                <div class="like-form">
+                    <form method="post" action="{% url 'like' post.id %}">
+                        {% csrf_token %}
+                        <button type="submit" title="Like">
+                            <i class="far fa-heart"></i>
+                            <span style="font-size: 0.9rem;">Like</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="caption">
+                <b>{{ post.user.username }}</b> {{ post.caption }}
+            </div>
+
+            <div class="comments">
+                <div class="comments-header">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>{{ post.comments.count }} comment{{ post.comments.count|pluralize }}</span>
+                </div>
+                {% for comment in post.comments.all %}
+                    <div class="comment-item">
+                        <b>{{ comment.user.username }}</b> {{ comment.text }}
+                    </div>
+                {% empty %}
+                    <p style="color: #7a6a93; font-style: italic;">
+                        <i class="far fa-comment-dots"></i> No comments yet. Be the first!
+                    </p>
+                {% endfor %}
+            </div>
+
+            <div class="comment-box">
+                <form method="post" action="{% url 'comment' post.id %}" class="comment-form">
+                    {% csrf_token %}
+                    <input type="text" name="text" placeholder="Add a comment…" required autocomplete="off">
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-posts">
+            <i class="fas fa-images" style="font-size: 3rem; opacity: 0.5; margin-bottom: 1rem; display: block;"></i>
+            <p>✨ No posts yet. <a href="{% url 'create_post' %}" style="color:#6a4c93; font-weight:700;">Create your first post</a>!</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        // Like tugmasi bosilganda iconani visual ravishda o‘zgartirish (form submit bo‘ladi)
+        document.querySelectorAll('.like-form button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const icon = this.querySelector('i');
+                if (icon) {
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        icon.style.color = '#e64980';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        icon.style.color = '#a77bc2';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">/
+    
+     <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/000000/instagram-new.png"/>
+<title>Logout</title>
+<style>
+body {
+    font-family: Arial;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.box {
+    background: white;
+    padding: 30px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+button {
+    padding: 10px 20px;
+    margin: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Are you sure you want to logout?</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, Logout</button>
+    </form>
+
+    <a href="{% url 'index' %}">Cancel</a>
+</div>
+
+</body>
+</html>

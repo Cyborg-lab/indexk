@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MiniInstagram · Login</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/000000/instagram-new.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #f9f0ff 0%, #e9e2ff 40%, #dbeafe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative floating orbs for a dreamy atmosphere */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 220, 240, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -80px;
+            right: -60px;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200, 230, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+            bottom: -120px;
+            left: -80px;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Main card – glassmorphism + elegance */
+        .box {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-radius: 36px;
+            padding: 2.5rem 2.2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.15),
+                        0 8px 18px rgba(0, 0, 0, 0.05),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            transition: transform 0.25s ease;
+            animation: floatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .box:hover {
+            box-shadow: 0 30px 55px -12px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Logo / Title */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(135deg, #3b2e6e, #7a4f9e, #b76e9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(120, 60, 150, 0.1);
+        }
+
+        h2 i {
+            font-size: 2rem;
+            margin-right: 8px;
+            color: #9f7aea;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #a474d9;
+            text-shadow: none;
+        }
+
+        /* Error message – soft & noticeable */
+        .error-message {
+            background: rgba(255, 235, 235, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-left: 5px solid #e53e3e;
+            color: #b91c1c;
+            padding: 0.9rem 1.2rem;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(229, 62, 62, 0.08);
+            border: 1px solid rgba(255, 200, 200, 0.4);
+        }
+
+        .error-message i {
+            color: #e53e3e;
+            font-size: 1.2rem;
+        }
+
+        /* Form styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8f7aa8;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(200, 180, 220, 0.25);
+            border-radius: 44px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1e1a2f;
+            outline: none;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0,0,0,0.02);
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(4px);
+        }
+
+        input::placeholder {
+            color: #978bb3;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        input:focus {
+            border-color: #b28aff;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 5px rgba(170, 130, 240, 0.15), inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        input:focus + i {
+            color: #7c5eb0;
+        }
+
+        /* Button – irresistible gradient */
+        button {
+            background: linear-gradient(115deg, #6c4f9e, #9f6dc3, #c084d9);
+            background-size: 200% 200%;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 18px -6px rgba(114, 70, 160, 0.3), 0 3px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+            margin-top: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            animation: gradientShift 6s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 22px 28px -10px rgba(106, 58, 160, 0.4);
+            filter: brightness(1.05);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 8px 14px -6px rgba(106, 58, 160, 0.3);
+        }
+
+        /* Sign up link — stylish */
+        .signup-text {
+            margin-top: 2rem;
+            color: #423b5e;
+            font-weight: 500;
+            font-size: 0.95rem;
+            background: rgba(245, 240, 255, 0.4);
+            padding: 0.8rem 0.5rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .signup-text a {
+            color: #6b3f9e;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 6px;
+            background: linear-gradient(135deg, #563d7c, #7a4f9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 2px solid rgba(142, 102, 198, 0.3);
+            padding-bottom: 2px;
+            transition: all 0.2s;
+        }
+
+        .signup-text a:hover {
+            border-bottom-color: #a974d9;
+            -webkit-text-fill-color: #4a2b6e;
+            background: none;
+            color: #4a2b6e;
+            text-shadow: 0 2px 8px rgba(170, 120, 210, 0.15);
+        }
+
+        /* Additional micro-interactions */
+        .box .fas, .box .far {
+            pointer-events: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .box {
+                padding: 2rem 1.5rem;
+                border-radius: 32px;
+            }
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Custom spacing for csrf – hidden, but keep */
+        input[type="hidden"] {
+            display: none;
+        }
+
+        /* Focus visible for accessibility */
+        button:focus-visible, input:focus-visible {
+            outline: 3px solid #c7a7f0;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <!-- Beautiful heading with subtle icon -->
+        <h2>
+            <i class="fas fa-camera-retro" style="background: none; -webkit-background-clip: unset; color: #a77bc2;"></i> 
+            MiniInstagram
+        </h2>
+
+        {% if error %}
+            <div class="error-message">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>{{ error }}</span>
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Username field with icon -->
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" autocomplete="username" required>
+            </div>
+            
+            <!-- Password field with icon -->
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-arrow-right-to-bracket" style="margin-right: 8px;"></i> Log in
+            </button>
+        </form>
+
+        <div class="signup-text">
+            <i class="far fa-smile-wink" style="margin-right: 4px; color: #8f7aa8;"></i>
+            Don’t have an account? 
+            <a href="{% url 'register' %}">Sign up <i class="fas fa-feather-alt" style="font-size: 0.9em; margin-left: 4px;"></i></a>
+        </div>
+    </div>
+
+    <!-- tiny extra polish: animate icons on input focus (via CSS sibling selector) -->
+    <style>
+        /* Enhanced icon interaction */
+        .input-group:focus-within i {
+            color: #7a4f9e !important;
+            opacity: 1;
+            transform: translateY(-50%) scale(1.05);
+            transition: all 0.2s;
+        }
+    </style>
+</body>
+</html>

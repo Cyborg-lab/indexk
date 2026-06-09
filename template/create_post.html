@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create new post · MiniInstagram</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/000000/instagram-new.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #f7f3ff 0%, #f0eaff 40%, #e6f0fe 100%);
+            min-height: 100vh;
+            padding-bottom: 3rem;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(245, 210, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -100px;
+            right: -80px;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(190, 220, 255, 0.4) 0%, rgba(255, 255, 255, 0) 75%);
+            bottom: -120px;
+            left: -90px;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 2.5rem;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #5a3d7e, #9b6ebf, #c28fd4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.6rem;
+            color: #b28cd9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2f2652;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 0.2rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a i {
+            font-size: 1.1rem;
+            color: #8a6bb1;
+        }
+
+        .nav-links a:hover {
+            color: #513a77;
+            border-bottom-color: #bda0e6;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 2.5rem auto;
+            padding: 0 1.2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Create post card */
+        .create-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -10px rgba(60, 30, 100, 0.12);
+            overflow: hidden;
+            padding: 2rem 2rem 2.2rem;
+            transition: transform 0.2s;
+        }
+
+        .create-card h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4a2e6e, #9b6ebf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .create-card h2 i {
+            color: #ad85d4;
+            font-size: 1.8rem;
+            background: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #3c2b57;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group label i {
+            color: #9f7bc2;
+            font-size: 1.1rem;
+        }
+
+        .form-group input[type="file"],
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1.5px solid rgba(170, 140, 210, 0.35);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            outline: none;
+            color: #1e142f;
+        }
+
+        .form-group input[type="file"] {
+            padding: 0.7rem 1rem;
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b794ec;
+            box-shadow: 0 0 0 4px rgba(175, 130, 240, 0.15);
+            background: white;
+        }
+
+        .error-message {
+            background: rgba(255, 220, 220, 0.8);
+            backdrop-filter: blur(8px);
+            border-left: 5px solid #e64980;
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            margin-bottom: 1.8rem;
+            color: #b13b64;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .error-message i {
+            font-size: 1.3rem;
+        }
+
+        .image-preview {
+            margin-top: 0.8rem;
+            display: none;
+            border-radius: 24px;
+            overflow: hidden;
+            max-width: 100%;
+            background: rgba(0,0,0,0.05);
+        }
+
+        .image-preview img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #8465b3, #ad85d4);
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 8px 14px -5px rgba(120, 70, 170, 0.3);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #7550a5, #9f72cc);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 20px -8px rgba(100, 55, 150, 0.4);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            text-decoration: none;
+            color: #6a4c93;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link i {
+            font-size: 1rem;
+        }
+
+        .back-link:hover {
+            color: #3c2b57;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0.8rem 1.2rem;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a span {
+                display: none;
+            }
+            .nav-links a i {
+                font-size: 1.3rem;
+            }
+            .container {
+                padding: 0 0.8rem;
+            }
+            .create-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <i class="fas fa-camera-retro"></i> MiniInstagram
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'create_post' %}"><i class="fas fa-plus-circle"></i> <span>Post</span></a>
+            <a href="{% url 'profile' request.user.username %}"><i class="fas fa-user-circle"></i> <span>Profile</span></a>
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="create-card">
+            <h2>
+                <i class="fas fa-plus-square"></i> 
+                Create new post
+            </h2>
+
+            {% if error %}
+            <div class="error-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Image *</label>
+                    <input type="file" name="image" id="id_image" accept="image/*" required>
+                    <div id="imagePreview" class="image-preview">
+                        <img id="previewImg" src="#" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-caption"></i> Caption</label>
+                    <textarea name="caption" placeholder="Write something about your photo... (optional)"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-cloud-upload-alt"></i> Share post
+                </button>
+            </form>
+
+            <a href="{% url 'index' %}" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to feed
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Image preview before upload
+        const imageInput = document.getElementById('id_image');
+        const previewDiv = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+
+        imageInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewDiv.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            } else {
+                previewDiv.style.display = 'none';
+                previewImg.src = '#';
+            }
+        });
+    </script>
+</body>
+</html>
